@@ -1,0 +1,47 @@
+{
+  "name": "tooloracle-compliance",
+  "version": "1.0.0",
+  "description": "Regulatory compliance layer for Vibekit DeFi agents — MiCA, DORA, AML, Risk Scoring",
+  "author": "FeedOracle Technologies (tooloracle.io)",
+  "license": "MIT",
+  "mcpServers": {
+    "compliance": {
+      "url": "https://mcp.tooloracle.io/compliance/mcp/",
+      "transport": "streamable-http",
+      "tools": 25,
+      "category": "compliance",
+      "description": "MiCA/DORA compliance checks, evidence bundles, AI query"
+    },
+    "risk": {
+      "url": "https://mcp.tooloracle.io/risk/mcp/",
+      "transport": "streamable-http",
+      "tools": 13,
+      "category": "risk",
+      "description": "Stablecoin risk scoring — 7 signals, 0-100 scale"
+    },
+    "macro": {
+      "url": "https://mcp.tooloracle.io/macrodata/mcp/",
+      "transport": "streamable-http",
+      "tools": 13,
+      "category": "macro",
+      "description": "Economic intelligence — 86 FRED series, Fed Watch, DeFi rates"
+    },
+    "support": {
+      "url": "https://mcp.tooloracle.io/support/mcp/",
+      "transport": "streamable-http",
+      "tools": 8,
+      "category": "support",
+      "description": "Self-healing diagnostics, health checks, ticket system"
+    }
+  },
+  "totalTools": 59,
+  "pricing": {
+    "freeTier": "All tools free — no API key required",
+    "x402": "$0.01/call via USDC on Base (optional)"
+  },
+  "oraclenet": {
+    "manifest": "https://tooloracle.io/.well-known/oraclenet.json",
+    "agentCard": "https://tooloracle.io/.well-known/agent.json",
+    "signalLayers": 11
+  }
+}
