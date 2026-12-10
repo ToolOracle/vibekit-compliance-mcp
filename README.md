@@ -1,5 +1,7 @@
 # ToolOracle Compliance MCP Server for Vibekit
 
+> **Status (2026-12-10):** `compliance_preflight` and most compliance tools are on hold (they answer `tool_unavailable`; not sold). Tool classes (FREE / PAID / HOLD) are listed in https://tooloracle.io/.well-known/x402.json; paid endpoints (x402-v2, USDC on Base) are listed at https://tooloracle.io/.well-known/x402
+
 > **The missing compliance layer for Arbitrum DeFi agents.**  
 > Every Vibekit agent can trade — now they can prove they traded compliantly.
 
@@ -33,11 +35,11 @@ recession_risk() → LOW_RISK (expansion phase)
 yield_curve() → NORMAL (no inversion)
 ```
 
-**On-Chain Evidence** — Every compliance decision gets an ES256K signature + SHA-256 hash. Anchored on Polygon (Block 84,921,488) and XRPL.
+**On-Chain Evidence** — compliance responses carry an ES256K-signed receipt (its output hash does not currently bind the returned output). Historical anchor references (Polygon block 84,921,488; XRPL) were not re-verified on 2026-12-10.
 
-## Tools (51 total across 4 servers)
+## Tools (4 servers)
 
-### ComplianceOracle (25 tools)
+### ComplianceOracle
 | Tool | Description |
 |------|-------------|
 | `compliance_preflight` | PASS/WARN/BLOCK pre-trade check |
@@ -61,16 +63,16 @@ yield_curve() → NORMAL (no inversion)
 | `compare` | Head-to-head stablecoin comparison |
 | ... | + 8 more |
 
-### MacroOracle (13 tools)
+### MacroOracle
 | Tool | Description |
 |------|-------------|
-| `recession_risk` | US recession probability (86 FRED series) |
-| `fed_watch` | Federal funds rate + forward guidance |
+| `recession_risk` | (live name: `recession_risk_v1`) US recession probability (Federal Reserve Board, NY Fed and BLS primary sources; FRED-only series unavailable) |
+| `fed_watch` | (not in the live `tools/list` 2026-12-10; nearest: `fed_rates`) Federal funds rate + forward guidance |
 | `yield_curve` | 2Y/10Y spread, inversion detection |
-| `defi_rates` | DeFi vs TradFi rate comparison |
+| `defi_rates` | (not in the live `tools/list` 2026-12-10) DeFi vs TradFi rate comparison |
 | ... | + 9 more |
 
-### SupportOracle (8 tools)
+### SupportOracle
 | Tool | Description |
 |------|-------------|
 | `support_health_check` | System-wide health (10 services) |
@@ -94,7 +96,7 @@ Add to your Vibekit agent config:
       "transport": "streamable-http"
     },
     "tooloracle-macro": {
-      "url": "https://mcp.tooloracle.io/macrodata/mcp/",
+      "url": "https://tooloracle.io/macro/mcp/",
       "transport": "streamable-http"
     },
     "tooloracle-support": {
@@ -140,10 +142,10 @@ Vibekit Agent
     │
     ├── Ember MCP (DeFi execution)     ← existing
     ├── ToolOracle Compliance MCP       ← this contribution
-    │   ├── ComplianceOracle (25 tools) — MiCA/DORA checks
+    │   ├── ComplianceOracle            — MiCA/DORA checks
     │   ├── RiskOracle (13 tools)       — stablecoin risk scoring
-    │   ├── MacroOracle (13 tools)      — economic intelligence
-    │   └── SupportOracle (8 tools)     — self-healing diagnostics
+    │   ├── MacroOracle                 — economic intelligence
+    │   └── SupportOracle               — self-healing diagnostics
     │
     └── On-chain evidence anchoring
         ├── Polygon (proof-of-prior-art)
@@ -158,24 +160,23 @@ Every `compliance_preflight` result includes:
 - `signature`: ES256K cryptographic signature
 - `request_id`: Unique correlation ID
 
-These can be anchored on Arbitrum One for permanent, verifiable compliance proof.
+On-chain anchoring of these records is not currently verified.
 
 ## Pricing
 
-**Free tier**: All 59 tools are free. No API key required.  
-**x402 micropayments**: Available for high-volume usage ($0.01/call via USDC on Base).
+**Free tier**: free tools need no API key; tools on hold are not available.  
+**x402 micropayments**: x402-v2 (USDC on Base) only for the six endpoints listed at https://tooloracle.io/.well-known/x402; no per-call x402 pricing for the tools above.
 
 ## Infrastructure
 
 - **4 live MCP servers** on ToolOracle Whitelabel Platform
 - **OracleNet integration**: Every response includes trust metadata
-- **99.9% uptime**: Monitored by SupportOracle health_check
-- **ES256K signing**: All evidence cryptographically signed
+- **ES256K signing**: tool-call receipts are ES256K-signed (the receipt does not bind the returned output)
 
 ## About ToolOracle
 
 ToolOracle (tooloracle.io) is the MCP distribution platform by FeedOracle Technologies.  
-65+ MCP servers, 589+ tools, serving AI agents across compliance, finance, and blockchain.
+MCP servers serving AI agents across compliance, finance, and blockchain.
 
 **Links:**
 - MCP Endpoint: https://mcp.tooloracle.io/compliance/mcp/
